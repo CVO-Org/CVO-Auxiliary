@@ -2,26 +2,30 @@
 
 /*
 * Author: Zorn
-* Function to apply the CVO-Tagging Tag to the member's profileNamespace
+* Marks the player's profile as a CVO member while the CVO squad XML (Arma 3 Units id 183649) is loaded.
+*
+* Sets the profile variable "CVO-Member" to the current systemTimeUTC on every mission start,
+* so other mods can tell a current member from one whose last visit is long ago
+* (Immersive Cigs propaganda accepts dates up to 180 days old).
+* Also deletes the old "CVO-Tagging" flag, which was never cleared once set.
 *
 * Arguments:
+* None
 *
 * Return Value:
 * None
 *
 * Example:
-* ['something', player] call prefix_component_fnc_functionname
+* call cvo_branding_fnc_applyTag
 *
 * Public: No
 */
 
+if (!hasInterface) exitWith {};
 
-if (
-    squadParams player isNotEqualTo [] && { squadParams player select 3 isEqualTo "183649" }
-    &&
-    {
-        !(profileNamespace getVariable ["CVO-Tagging", false])
-    }
-) then {
-    profileNamespace setVariable ["CVO-Tagging", true];
-};
+private _squadParams = squadParams player;
+if (_squadParams isEqualTo [] || { _squadParams select 3 isNotEqualTo "183649" }) exitWith {};
+
+profileNamespace setVariable ["CVO-Member", systemTimeUTC];
+profileNamespace setVariable ["CVO-Tagging", nil];
+saveProfileNamespace;
