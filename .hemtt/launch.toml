@@ -87,3 +87,16 @@ mission = "Deploy.Altis"
 [ambient]
 extends = "default"
 mission = "ambient.VR"
+
+# Mothership shots: places the ship at sea off Stratis with a helicopter on the pad, checks it, takes pictures and quits by itself.
+# Chain it last:  hemtt launch default mothershipshots     (tools\mothershipshots.ps1 does that and reads the log)
+# The pictures go to <profile>\Screenshots\cvo_mothership.
+[mothershipshots]
+workshop = [
+    "843425103", # RHS AFRF: its Mi-8 stands on the helipad, as the size check
+]
+parameters = [
+    "-skipIntro",
+    "-noSplash",
+]
+mission = "mothershipshots.Stratis"

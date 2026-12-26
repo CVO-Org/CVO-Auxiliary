@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cvo">
+    <Package name="mothership">
+        <Key ID="STR_cvo_mothership_category">
+            <English>Mothership</English>
+            <German>Mutterschiff</German>
+        </Key>
+        <Key ID="STR_cvo_mothership_part">
+            <English>Mothership (part)</English>
+            <German>Mutterschiff (Teil)</German>
+        </Key>
+        <Key ID="STR_cvo_mothership_ship_flat">
+            <English>Mothership (helipad on deck)</English>
+            <German>Mutterschiff (Landeplatz auf Deck)</German>
+        </Key>
+        <Key ID="STR_cvo_mothership_ship_hold">
+            <English>Mothership (hold for small helicopters)</English>
+            <German>Mutterschiff (Laderaum für kleine Hubschrauber)</German>
+        </Key>
+        <Key ID="STR_cvo_mothership_ship_well20">
+            <English>Mothership (helipad 2.0 m below deck)</English>
+            <German>Mutterschiff (Landeplatz 2,0 m unter Deck)</German>
+        </Key>
+        <Key ID="STR_cvo_mothership_ship_well25">
+            <English>Mothership (helipad 2.5 m below deck)</English>
+            <German>Mutterschiff (Landeplatz 2,5 m unter Deck)</German>
+        </Key>
+    </Package>
+</Project>

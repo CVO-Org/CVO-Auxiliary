@@ -25,6 +25,9 @@ When Action is being executed, an AmmoCrate with customizable Content is being s
 
 ## [BigBoom - big explosion with a lasting fire/light/smoke effect](/addons/bigboom/readme.md)
 
+## [Mothership - Merchant Ship as a mobile Base](/addons/mothership/readme.md)
+A static merchant ship with a helipad, a vehicle hangar with ramps and rooms. Work in progress.
+
 # External Addons
 ## [Dyn_Groups by Gruppe Adler](/addons/dyn_groups/readme.md)
 Modifies and enhances BI's dynamic groups system.
