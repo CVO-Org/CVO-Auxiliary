@@ -243,7 +243,7 @@ private _HashMapObject = createHashMapObject [[
         private _intensity = _self get "intensity";
         private _src_smoke = _self get "src_smoke";
 
-        _src_fire setDropInterval linearConversion[0,1,_intensity, _self get "smoke_min", _self get "smoke_max"];
+        _src_smoke setDropInterval linearConversion[0,1,_intensity, _self get "smoke_min", _self get "smoke_max"];
 
         private _code = {
             params ["_varNameHMO"];

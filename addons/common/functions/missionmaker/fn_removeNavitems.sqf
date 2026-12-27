@@ -57,7 +57,7 @@ _unit setUnitLoadout [
 ];
 
 if (_units isNotEqualTo []) then {
-    [zrn_fnc_removeNavItems, _this, 5] call cba_fnc_execAfterNFrames;
+    [cvo_common_fnc_removeNavItems, _this, 5] call cba_fnc_execAfterNFrames;
 };
 
 
