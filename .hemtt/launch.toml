@@ -23,18 +23,6 @@ workshop = [
     "1585582292", # Arma Debug Engine
 ]
 
-[vn]
-extends = "default"
-dlc = ["vn"]
-
-[ef]
-extends = "default"
-dlc = ["ef"]
-
-[gm]
-extends = "default"
-dlc = ["gm"]
-
 [stratis]
 extends = "default"
 dlc = ["ws","rf"]
