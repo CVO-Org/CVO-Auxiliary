@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -24,7 +24,7 @@ private _dependencies = getArray (_cfg >> "dependencies");
 
 private _dependenciesLoaded = true;
 {
-    if ( ! isClass (configFile >> "CfgPatches" >> _x ) ) exitWith { _dependencyLoaded = false };
+    if ( ! isClass (configFile >> "CfgPatches" >> _x ) ) exitWith { _dependenciesLoaded = false };
 } forEach _dependencies;
 
 if (!_dependenciesLoaded) exitWith {ZRN_LOG_MSG_1(Dependency Missing,_name);};

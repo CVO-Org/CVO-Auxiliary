@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 if (!hasInterface) exitWith {};
 
@@ -154,7 +154,7 @@ private _HashMapObject = createHashMapObject [[
         private _pos = + (_self get "pos");
         _pos set [2, _pos#2 + _radius*0.75];
 
-        _src_fire = createVehicleLocal ["#particlesource", _pos];
+        private _src_fire = createVehicleLocal ["#particlesource", _pos];
         _src_fire setParticleParams [["\A3\data_f\ParticleEffects\Universal\Universal.p3d",16,2,80,0],"","Billboard",1,5,[0,0,0],[0,0,2.5],0,1,1,0.01,[5,8],[[1,1,1,-20],[1,1,1,-15],[1,1,1,-10],[1,1,1,-6],[1,1,1,-2]],[0.25],0.2,0.1,"","","",0,false,0,[[0,0,0,0]],[0,1,0]];
         _src_fire setParticleRandom [0.3,[5,5,6],[2,2,2],25,0.4,[0,0,0,0.3],0.2,0.05,1,0];
         _src_fire setParticleCircle [(_radius *0.5),[0,0,5]];
@@ -173,7 +173,7 @@ private _HashMapObject = createHashMapObject [[
 
         private _code = {
             params ["_varNameHMO"];
-            _hmo = missionNamespace getVariable [_varNameHMO, "404"];
+            private _hmo = missionNamespace getVariable [_varNameHMO, "404"];
             if (_hmo isEqualTo "404") exitWith {};
             _hmo call ["Update_Fire"];
         };      
@@ -185,7 +185,7 @@ private _HashMapObject = createHashMapObject [[
         private _pos = + (_self get "pos");
         _pos set [2, _pos#2 + _radius*0.75];
 
-        _src_light = createVehicleLocal ["#lightpoint", _pos];
+        private _src_light = createVehicleLocal ["#lightpoint", _pos];
         _src_light setLightUseFlare true;
         _src_light setLightFlareSize 16;
         _src_light setLightFlareMaxDistance 2000;
@@ -215,7 +215,7 @@ private _HashMapObject = createHashMapObject [[
 
         private _code = {
             params ["_varNameHMO"];
-            _hmo = missionNamespace getVariable [_varNameHMO, "404"];
+            private _hmo = missionNamespace getVariable [_varNameHMO, "404"];
             if (_hmo isEqualTo "404") exitWith {};
             _hmo call ["Update_Light"];
         };      
@@ -228,7 +228,7 @@ private _HashMapObject = createHashMapObject [[
         private _pos = + (_self get "pos");
         _pos set [2, _pos#2 + _radius*0.75];
 
-        _src_smoke = createVehicleLocal ["#particlesource", _pos];
+        private _src_smoke = createVehicleLocal ["#particlesource", _pos];
         _src_smoke setParticleParams [["\A3\data_f\ParticleEffects\Universal\Universal_02.p3d",8,0,40,1],"","Billboard",1,20,[0,0,10],[-1,-1,1],-2.5,1,1,0.015,[15,15,25,15],[[0.261772,0.149282,0.0973639,0.403105],[0.195432,0.0973639,0.0858262,0.844411],[0,0,0,0.945364],[0,0,0,0.108901]],[0.1,0,0,0],2,1,"","","",0,false,0,[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],[0,1,0]];
         _src_smoke setParticleRandom [5,[0,0,0],[2,2,0.5],5,0,[0,0,0,0.06],6,1,0.5,0];
         _src_smoke setParticleCircle [_radius*0.75,[0,0,0]];
@@ -247,7 +247,7 @@ private _HashMapObject = createHashMapObject [[
 
         private _code = {
             params ["_varNameHMO"];
-            _hmo = missionNamespace getVariable [_varNameHMO, "404"];
+            private _hmo = missionNamespace getVariable [_varNameHMO, "404"];
             if (_hmo isEqualTo "404") exitWith {};
             _hmo call ["Update_Smoke"];
         };      

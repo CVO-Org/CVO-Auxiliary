@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 /*
     Author: Mr. Zorn
 
@@ -58,7 +58,7 @@ if (_target isEqualTo "") exitWith {false};
 };
 
 // Here we create the action which we later attach to something
-_cvo_fullAceHeal = [
+private _cvo_fullAceHeal = [
     "CVO_FullHeal",                                    // Action Name
     "Get full health Check",                        // Name for the ACE Interaction Menu
     "cvo\cvo\addons\common\data\redCrystal.paa",        // custom Icon

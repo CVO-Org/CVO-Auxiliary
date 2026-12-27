@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -101,5 +101,5 @@ private _delay = 0;
     };
 }, _delay, [_codeToRun, _parameters, {}, _condition]] call CBA_fnc_addPerFrameHandler;
 
-[{ {deleteVehicle _x} forEach _this; }, [_rock, _bolovani], _duration * 0.8] call CBA_fnc_waitAndExecute;
-[{ {deleteVehicle _x} forEach _this; }, [_tgtOBJ, _dust_cloud], _duration * 1,2] call CBA_fnc_waitAndExecute;
+[{ deleteVehicle _this; }, [_rock, _bolovani], _duration * 0.8] call CBA_fnc_waitAndExecute;
+[{ deleteVehicle _this; }, [_tgtOBJ, _dust_cloud], _duration * 1,2] call CBA_fnc_waitAndExecute;

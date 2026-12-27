@@ -56,9 +56,7 @@ _unit setUnitLoadout [
     ]
 ];
 
-if (count _units > 0) then {
-    _statement = {};
-    _parameters = [];
+if (_units isNotEqualTo []) then {
     [zrn_fnc_removeNavItems, _this, 5] call cba_fnc_execAfterNFrames;
 };
 
