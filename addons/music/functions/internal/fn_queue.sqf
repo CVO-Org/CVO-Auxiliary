@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -46,7 +46,7 @@ switch (_input) do {
             _return = "";
         } else {
             _return = _queue deleteAt 0;
-            if (count _queue == 0) then { ["CLEAR"] call FUNC(queue) };
+            if (_queue isEqualTo []) then { ["CLEAR"] call FUNC(queue) };
         };
 
     };

@@ -1,9 +1,8 @@
 // Include common defines file
 #include "\cvo\cvo\addons\dyn_groups\DynamicGroupsCommonDefines.inc"
 
-private ["_mode", "_params"];
-_mode   = _this param [0, "", [""]];
-_params = _this param [1, [], [[]]];
+private _mode   = _this param [0, "", [""]];
+private _params = _this param [1, [], [[]]];
 
 switch (_mode) do
 {
@@ -108,14 +107,12 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_variable", "_message"];
-        _variable     = _params param [0, "", [""]];
-        _message    = _params param [1, [], [[]]];
+        private _variable     = _params param [0, "", [""]];
+        private _message    = _params param [1, [], [[]]];
 
-        private ["_inMode", "_inParams", "_player"];
-        _inMode     = _message param [0, "", [""]];
-        _inParams     = _message param [1, [], [[]]];
-        _player        = _message param [2, objNull, [objNull]];
+        private _inMode     = _message param [0, "", [""]];
+        private _inParams     = _message param [1, [], [[]]];
+        private _player        = _message param [2, objNull, [objNull]];
 
         // Call requested function
         [_inMode, _inParams] call GROUPS;
@@ -142,17 +139,15 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_leader"];
-        _group    = _params param [0, grpNull, [grpNull]];
-        _leader    = _params param [1, objNull, [objNull]];
-        _data    = _params param [2, [], [[]]];
+        private _group    = _params param [0, grpNull, [grpNull]];
+        private _leader    = _params param [1, objNull, [objNull]];
+        private _data    = _params param [2, [], [[]]];
 
         if (!isNull _group && {!isNull _leader} && {_leader == leader _group}) then
         {
-            private ["_insignia", "_name", "_private"];
-            _insignia    = _data param [0, ["LoadRandomInsignia"] call GROUPS, [""]];
-            _name        = _data param [1, groupId _group, [""]];
-            _private    = _data param [2, false, [true]];
+            private _insignia    = _data param [0, ["LoadRandomInsignia"] call GROUPS, [""]];
+            private _name        = _data param [1, groupId _group, [""]];
+            private _private    = _data param [2, false, [true]];
 
             // Flag as registered
             _group setVariable [VAR_GROUP_REGISTERED, true, IS_PUBLIC];
@@ -188,9 +183,8 @@ switch (_mode) do
 
     case "UnregisterGroup" :
     {
-        private ["_group", "_keep"];
-        _group     = _params param [0, grpNull, [grpNull]];
-        _keep    = _params param [1, false, [false]];
+        private _group     = _params param [0, grpNull, [grpNull]];
+        private _keep    = _params param [1, false, [false]];
 
         if (!isNull _group && {["IsGroupRegistered", [_group]] call GROUPS}) then
         {
@@ -216,16 +210,14 @@ switch (_mode) do
 
     case "IsGroupRegistered" :
     {
-        private ["_group"];
-        _group = _params param [0, grpNull, [grpNull]];
+        private _group = _params param [0, grpNull, [grpNull]];
 
         _group getVariable [VAR_GROUP_REGISTERED, false];
     };
 
     case "DeleteGroup" :
     {
-        private ["_group"];
-        _group = _params param [0, grpNull, [grpNull]];
+        private _group = _params param [0, grpNull, [grpNull]];
 
         if (local _group) then
         {
@@ -234,14 +226,13 @@ switch (_mode) do
         else
         {
             //["DeleteGroupLocal", [_group]] remoteExecCall ["BIS_fnc_dynamicGroups", groupOwner _group];
-            [["DeleteGroupLocal", [_group]], "BIS_fnc_dynamicGroups", groupOwner _group] call BIS_fnc_mp;
+            ["DeleteGroupLocal", [_group]] remoteExec ["BIS_fnc_dynamicGroups", groupOwner _group];
         };
     };
 
     case "DeleteGroupLocal" :
     {
-        private ["_group"];
-        _group = _params param [0, grpNull, [grpNull]];
+        private _group = _params param [0, grpNull, [grpNull]];
 
         if (!isNull _group && {local _group}) then
         {
@@ -253,9 +244,8 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_name"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _name     = _params param [1, "", [""]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _name     = _params param [1, "", [""]];
 
         if (!isNull _group && {_name != ""}) then
         {
@@ -267,9 +257,8 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_state"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _state     = _params param [1, true, [true]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _state     = _params param [1, true, [true]];
 
         if (!isNull _group) then
         {
@@ -281,14 +270,12 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_player"];
-        _player = _params param [0, objNull, [objNull]];
+        private _player = _params param [0, objNull, [objNull]];
 
         if (!isNull _player) then
         {
             // Create the new group in which we will put player
-            private "_newGroup";
-            _newGroup = createGroup (side group _player);
+            private _newGroup = createGroup (side group _player);
 
             // Join player to new group
             [_player] joinSilent _newGroup;
@@ -308,9 +295,8 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         if (!isNull _group && {!isNull _player} && {_group == group _player}) then
         {
@@ -329,15 +315,13 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         if (!isNull _player && {!isNull _group} && {group _player != _group}) then
         {
-            private ["_oldGroup", "_units"];
-            _oldGroup     = group _player;
-            _units        = units _oldGroup - [_player];
+            private _oldGroup     = group _player;
+            private _units        = units _oldGroup - [_player];
 
             // Join player to new group
             [_player] joinSilent _group;
@@ -357,14 +341,12 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         if (!isNull _player && {!isNull _group} && {group _player == _group}) then
         {
-            private ["_units"];
-            _units = units _group - [_player];
+            private _units = units _group - [_player];
 
             // Join player to his own group
             [_player] joinSilent grpNull;
@@ -387,15 +369,13 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         if (!isNull _player && {!isNull _group} && {group _player != _group}) then
         {
-            private ["_oldGroup", "_units"];
-            _oldGroup     = group _player;
-            _units        = units _oldGroup - [_player];
+            private _oldGroup     = group _player;
+            private _units        = units _oldGroup - [_player];
 
             // Join player to new group
             [_player] joinSilent _group;
@@ -417,10 +397,9 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_group", "_leader", "_player"];
-        _group    = _params param [0, grpNull, [grpNull]];
-        _leader   = _params param [1, objNull, [objNull]];
-        _player   = _params param [2, objNull, [objNull]];
+        private _group    = _params param [0, grpNull, [grpNull]];
+        private _leader   = _params param [1, objNull, [objNull]];
+        private _player   = _params param [2, objNull, [objNull]];
 
         if (!isNull _group && {!isNull _leader} && {!isNull _player} && {leader group _leader == _leader} && {group _player == _group}) then
         {
@@ -428,8 +407,7 @@ switch (_mode) do
             ["RemoveGroupMember", [_group, _player]] call GROUPS;
 
             // The current list of group kicks this player has
-            private "_kicks";
-            _kicks = _player getVariable [VAR_KICKED_BY, []];
+            private _kicks = _player getVariable [VAR_KICKED_BY, []];
 
             // Add new id
             _kicks pushBack _group;
@@ -446,19 +424,17 @@ switch (_mode) do
     {
         CHECK(!isServer);
 
-        private ["_groupId", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private ["_groupId"];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         if (!isNull _group && {!isNull _player} && {["WasPlayerKickedFrom", [_group, _player]] call GROUPS}) then
         {
             // The current list of group kicks this player has
-            private "_kicksOld";
-            _kicksOld = _player getVariable [VAR_KICKED_BY, []];
+            private _kicksOld = _player getVariable [VAR_KICKED_BY, []];
 
             // Remove given id from list if it exists
-            private "_kicks";
-            _kicks = _kicksOld - [_group];
+            private _kicks = _kicksOld - [_group];
 
             // Store this event, we want to be able to see if player was kicked out of a group
             if (_kicksOld isNotEqualTo _kicks) then
@@ -470,9 +446,8 @@ switch (_mode) do
 
     case "WasPlayerKickedFrom" :
     {
-        private ["_group", "_player"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _player = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _player = _params param [1, objNull, [objNull]];
 
         _group in (_player getVariable [VAR_KICKED_BY, []]);
     };
@@ -482,8 +457,7 @@ switch (_mode) do
      */
     case "GetAllGroups" :
     {
-        private "_groups";
-        _groups = [];
+        private _groups = [];
 
         {
             if (isPlayer leader _x && {units _x isNotEqualTo []} && {["IsGroupRegistered", [_x]] call GROUPS}) then
@@ -500,11 +474,9 @@ switch (_mode) do
      */
     case "GetAllGroupsOfSide" :
     {
-        private ["_side"];
-        _side = _params param [0, sideUnknown, [sideUnknown]];
+        private _side = _params param [0, sideUnknown, [sideUnknown]];
 
-        private "_groups";
-        _groups = [];
+        private _groups = [];
 
         {
             if (side _x == _side) then
@@ -521,13 +493,11 @@ switch (_mode) do
      */
     case "GetGroupByName" :
     {
-        private ["_name", "_side"];
-        _name = _params param [0, "", [""]];
-        _side = _params param [1, sideUnknown, [sideUnknown]];
+        private _name = _params param [0, "", [""]];
+        private _side = _params param [1, sideUnknown, [sideUnknown]];
 
-        private ["_groups", "_group"];
-        _groups = ["GetAllGroups"] call GROUPS;
-        _group  = grpNull;
+        private _groups = ["GetAllGroups"] call GROUPS;
+        private _group  = grpNull;
 
         {
             if (_name == groupId _x && {side _x == _side}) then
@@ -544,13 +514,11 @@ switch (_mode) do
      */
     case "GetGroupByUniqueId" :
     {
-        private ["_id", "_side"];
-        _id = _params param [0, "", [""]];
-        _side = _params param [1, sideUnknown, [sideUnknown]];
+        private _id = _params param [0, "", [""]];
+        private _side = _params param [1, sideUnknown, [sideUnknown]];
 
-        private ["_groups", "_group"];
-        _groups = ["GetAllGroups"] call GROUPS;
-        _group  = grpNull;
+        private _groups = ["GetAllGroups"] call GROUPS;
+        private _group  = grpNull;
 
         {
             if (_id == _x getVariable [VAR_GROUP_VAR, ""] && {side _x == _side}) then
@@ -567,8 +535,7 @@ switch (_mode) do
      */
     case "GetFriendlyPlayers" :
     {
-        private ["_side"];
-        _side = _params param [0, sideUnkown, [sideUnkown]];
+        private _side = _params param [0, sideUnkown, [sideUnkown]];
 
         // Validate params
         if !(_side in [west, east, resistance, civilian]) exitWith
@@ -577,8 +544,7 @@ switch (_mode) do
             [];
         };
 
-        private "_friendlies";
-        _friendlies = [];
+        private _friendlies = [];
 
         {
             if (isPlayer _x && {side group _x == _side}) then
@@ -595,8 +561,7 @@ switch (_mode) do
      */
     case "PlayerHasGroup" :
     {
-        private ["_player"];
-        _player = _params param [0, objNull, [objNull]];
+        private _player = _params param [0, objNull, [objNull]];
 
         ["IsGroupRegistered", [group _player]] call GROUPS;
     };
@@ -606,8 +571,7 @@ switch (_mode) do
      */
     case "PlayerIsLeader" :
     {
-        private ["_player"];
-        _player = _params param [0, objNull, [objNull]];
+        private _player = _params param [0, objNull, [objNull]];
 
         _player == leader group _player && ["PlayerHasGroup", [_player]] call GROUPS;
     };
@@ -620,9 +584,8 @@ switch (_mode) do
     {
         CHECK(!hasInterface);
 
-        private ["_player", "_registerInitialGroup"];
-        _player                 = _params param [0, player, [objNull]];
-        _registerInitialGroup     = _params param [1, false, [true]];
+        private _player                 = _params param [0, player, [objNull]];
+        private _registerInitialGroup     = _params param [1, false, [true]];
 
         if (isNull _player) exitWith
         {
@@ -651,8 +614,7 @@ switch (_mode) do
             missionNamespace,
             "RscDisplayRespawnKeyDown",
             {
-                private "_key";
-                _key = _this param [1, -1, [0]];
+                private _key = _this param [1, -1, [0]];
 
                 if (_key in actionKeys UI_OPEN_KEY && {missionNamespace getVariable [VAR_ALLOW_INTERFACE, true]}) then
                 {
@@ -728,9 +690,8 @@ switch (_mode) do
     {
         CHECK(!hasInterface);
 
-        private ["_inMode", "_inParams"];
-        _inMode         = _params param [0, "", [""]];
-        _inParams       = _params param [1, [], [[]]];
+        private _inMode         = _params param [0, "", [""]];
+        private _inParams       = _params param [1, [], [[]]];
 
         // If we are on the server, we execute directly otherwise we send to the server to be executed
         if (isServer) then
@@ -751,17 +712,15 @@ switch (_mode) do
         disableSerialization;
         CHECK(!hasInterface);
 
-        private ["_display"];
-        _display = _params param [0, displayNull, [displayNull]];
+        private _display = _params param [0, displayNull, [displayNull]];
 
         [_display] spawn
         {
             scriptName "DynamicGroups: AddKeyEvents";
             disableSerialization;
 
-            private ["_display", "_varName"];
-            _display = _this select 0;
-            _varName = "BIS_dynamicGroups_keyMain";
+            private _display = _this select 0;
+            private _varName = "BIS_dynamicGroups_keyMain";
 
             // Wait for display to become available
             if (isNull _display) then
@@ -775,10 +734,9 @@ switch (_mode) do
             // Exit in case event is already registered
             if (!isNil { missionNamespace getVariable _varName }) then
             {
-                private ["_index", "_down", "_up"];
-                _index = missionNamespace getVariable _varName;
-                _down = _index select 0;
-                _up = _index select 1;
+                private _index = missionNamespace getVariable _varName;
+                private _down = _index select 0;
+                private _up = _index select 1;
 
                 // Reset event handlers
                 _display displayRemoveEventHandler ["KeyDown", _down];
@@ -787,9 +745,8 @@ switch (_mode) do
             };
 
             // Add event handlers to display
-            private ["_down", "_up"];
-            _down   = _display displayAddEventHandler ["KeyDown", "['OnKeyDown', _this] call BIS_fnc_dynamicGroups;"];
-            _up     = _display displayAddEventHandler ["KeyUp", "['OnKeyUp', _this] call BIS_fnc_dynamicGroups;"];
+            private _down   = _display displayAddEventHandler ["KeyDown", "['OnKeyDown', _this] call BIS_fnc_dynamicGroups;"];
+            private _up     = _display displayAddEventHandler ["KeyUp", "['OnKeyUp', _this] call BIS_fnc_dynamicGroups;"];
 
             // Store in ui namespace
             missionNamespace setVariable [_varName, [_down, _up]];
@@ -810,17 +767,15 @@ switch (_mode) do
         disableSerialization;
         CHECK(!hasInterface);
 
-        private ["_display"];
-        _display = _params param [0, displayNull, [displayNull]];
+        private _display = _params param [0, displayNull, [displayNull]];
 
         [_display] spawn
         {
             scriptName "DynamicGroups: RemoveKeyEvents";
             disableSerialization;
 
-            private ["_display", "_varName"];
-            _display = _this select 0;
-            _varName = "BIS_dynamicGroups_keyMain";
+            private _display = _this select 0;
+            private _varName = "BIS_dynamicGroups_keyMain";
 
             // Wait for display to become available
             if (isNull _display) then
@@ -834,10 +789,9 @@ switch (_mode) do
             // Exit in case event is already registered
             if (!isNil { missionNamespace getVariable _varName }) then
             {
-                private ["_index", "_down", "_up"];
-                _index = missionNamespace getVariable _varName;
-                _down = _index select 0;
-                _up = _index select 1;
+                private _index = missionNamespace getVariable _varName;
+                private _down = _index select 0;
+                private _up = _index select 1;
 
                 // Reset event handlers
                 _display displayRemoveEventHandler ["KeyDown", _down];
@@ -861,9 +815,8 @@ switch (_mode) do
         disableSerialization;
         CHECK(!hasInterface);
 
-        private ["_key", "_ctrl"];
-        _key  = _params param [1, -1, [0]];
-        _ctrl = _params param [3, false, [false]];
+        private _key  = _params param [1, -1, [0]];
+        private _ctrl = _params param [3, false, [false]];
 
         if (_key in actionKeys UI_OPEN_KEY && !_ctrl) then
         {
@@ -890,9 +843,8 @@ switch (_mode) do
         disableSerialization;
         CHECK(!hasInterface);
 
-        private ["_key", "_ctrl"];
-        _key  = _params param [1, -1, [0]];
-        _ctrl = _params param [3, false, [false]];
+        private _key  = _params param [1, -1, [0]];
+        private _ctrl = _params param [3, false, [false]];
 
         uiNamespace setVariable ["BIS_dynamicGroups_keyDownTime", nil];
 
@@ -927,20 +879,17 @@ switch (_mode) do
 
         if (!isNil { uiNamespace getVariable "BIS_dynamicGroups_keyDownTime" } && {count (["GetPlayerInvites", [player]] call GROUPS) > 0}) then
         {
-            private ["_timestamp", "_timeHolding"];
-            _timestamp      = uiNamespace getVariable "BIS_dynamicGroups_keyDownTime";
-            _timeHolding    = time - _timestamp;
+            private _timestamp      = uiNamespace getVariable "BIS_dynamicGroups_keyDownTime";
+            private _timeHolding    = time - _timestamp;
 
             if (_timeHolding >= HOLD_DOWN_TIME_FOR_INVITE_ACCEPT) then
             {
-                private "_invites";
-                _invites = ["GetPlayerInvites", [player]] call GROUPS;
+                private _invites = ["GetPlayerInvites", [player]] call GROUPS;
 
                 if (count _invites > 0) then
                 {
-                    private ["_invite", "_group"];
-                    _invite = _invites select -1;
-                    _group = _invite select 0;
+                    private _invite = _invites select -1;
+                    private _group = _invite select 0;
 
                     // Do not allow opening interface
                     uiNamespace setVariable ["BIS_dynamicGroups_ignoreInterfaceOpening", true];
@@ -993,10 +942,9 @@ switch (_mode) do
      */
     case "AddInvite" :
     {
-        private ["_group", "_from", "_to"];
-        _group    = _params param [0, grpNull, [grpNull]];
-        _from    = _params param [1, objNull, [objNull]];
-        _to    = _params param [2, objNull, [objNull]];
+        private _group    = _params param [0, grpNull, [grpNull]];
+        private _from    = _params param [1, objNull, [objNull]];
+        private _to    = _params param [2, objNull, [objNull]];
 
         // Validate params
         if (isNull _group) exitWith { "AddInvite: Group is null" call BIS_fnc_error; };
@@ -1004,12 +952,10 @@ switch (_mode) do
         if (isNull _to) exitWith { "AddInvite: Invite receiver is null" call BIS_fnc_error; };
 
         // Get current invites and requests
-        private "_invitations";
-        _invitations = _to getVariable [VAR_INVITES, []];
+        private _invitations = _to getVariable [VAR_INVITES, []];
 
         // The index if group already in list
-        private "_index";
-        _index = -1;
+        private _index = -1;
 
         {
             if (_x select 0 == _group) exitWith
@@ -1033,11 +979,11 @@ switch (_mode) do
 
         // Fire event on target computer
         //["OnInvitationReceived", [_group, _to, _from]] remoteExecCall ["BIS_fnc_dynamicGroups", _to];
-        [["OnInvitationReceived", [_group, _to, _from]], "BIS_fnc_dynamicGroups", _to] call BIS_fnc_mp;
+        ["OnInvitationReceived", [_group, _to, _from]] remoteExec ["BIS_fnc_dynamicGroups", _to];
 
         // If player was kicked from group we unkick since he was invited
         //["UnKickPlayer", [_group, _to]] remoteExecCall ["BIS_fnc_dynamicGroups", 2];
-        [["UnKickPlayer", [_group, _to]], "BIS_fnc_dynamicGroups", false] call BIS_fnc_mp;
+        ["UnKickPlayer", [_group, _to]] remoteExec ["BIS_fnc_dynamicGroups", 2];
 
         // Log
         if (LOG_ENABLED) then
@@ -1050,21 +996,18 @@ switch (_mode) do
      * Remove an invite from a player
      */
     case "RemoveInvite" : {
-        private ["_group", "_player"];
-        _group    = _params param [0, grpNull, [grpNull]];
-        _player    = _params param [1, objNull, [objNull]];
+        private _group    = _params param [0, grpNull, [grpNull]];
+        private _player    = _params param [1, objNull, [objNull]];
 
         if (isNull _group) exitWith { "RemoveInvite: Group is null" call BIS_fnc_error; };
         if (isNull _player) exitWith { "RemoveInvite: Invite holder is null" call BIS_fnc_error; };
 
         // Get current invites and requests
-        private ["_invitations", "_container"];
-        _invitations    = _player getVariable [VAR_INVITES, []];
-        _container      = [] + _invitations;
+        private _invitations    = _player getVariable [VAR_INVITES, []];
+        private _container      = [] + _invitations;
 
         // Go through the container, find matching group id, get index within container and delete it
-        private "_index";
-        _index = -1;
+        private _index = -1;
 
         {
             if (_group == _x select 0 && {_player == _x select 2}) exitWith
@@ -1093,20 +1036,17 @@ switch (_mode) do
      */
     case "HasInvite" :
     {
-        private ["_group", "_player"];
-        _group    = _params param [0, grpNull, [grpNull]];
-        _player    = _params param [1, objNull, [objNull]];
+        private _group    = _params param [0, grpNull, [grpNull]];
+        private _player    = _params param [1, objNull, [objNull]];
 
-        private ["_invitations", "_hasInvitation"];
-        _invitations = _player getVariable [VAR_INVITES, []];
-        _hasInvitation = false;
+        private _invitations = _player getVariable [VAR_INVITES, []];
+        private _hasInvitation = false;
 
         {
-            private ["_inviteGroup", "_inviteFrom", "_inviteTo", "_inviteTime"];
-            _inviteGroup     = _x select 0;
-            _inviteFrom     = _x select 1;
-            _inviteTo         = _x select 2;
-            _inviteTime     = _x select 3;
+            private _inviteGroup     = _x select 0;
+            private _inviteFrom     = _x select 1;
+            private _inviteTo         = _x select 2;
+            private _inviteTime     = _x select 3;
 
             if (_group == _inviteGroup && {_player == _inviteTo} && {time <= _inviteTime + INVITE_LIFETIME}) exitWith
             {
@@ -1122,13 +1062,11 @@ switch (_mode) do
      **/
     case "GetPlayerInvites" :
     {
-        private ["_player", "_maxLifeTime"];
-        _player         = _params param [0, objNull, [objNull]];
-        _maxLifeTime    = _params param [1, 99999999, [0]];
+        private _player         = _params param [0, objNull, [objNull]];
+        private _maxLifeTime    = _params param [1, 99999999, [0]];
 
-        private ["_invites", "_validInvites"];
-        _invites        = _player getVariable [VAR_INVITES, []];
-        _validInvites   = [];
+        private _invites        = _player getVariable [VAR_INVITES, []];
+        private _validInvites   = [];
 
         {
             if (!isNull (_x select 0) && {time - (_x select 3) < _maxLifeTime}) then
@@ -1145,14 +1083,13 @@ switch (_mode) do
      */
     case "OnGroupJoin" :
     {
-        private ["_group", "_leader", "_who"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _leader = _params param [1, objNull, [objNull]];
-        _who    = _params param [2, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _leader = _params param [1, objNull, [objNull]];
+        private _who    = _params param [2, objNull, [objNull]];
 
         if (!isNull _leader && {!isNull _who} && {_leader != _who}) then
         {
-            [["LocalShowNotification", ["DynamicGroups_PlayerJoined", [name _who], _leader]], "BIS_fnc_dynamicGroups", _leader] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_PlayerJoined", [name _who], _leader]] remoteExec ["BIS_fnc_dynamicGroups", _leader];
         };
     };
 
@@ -1161,13 +1098,12 @@ switch (_mode) do
      */
     case "OnGroupJoinFailed" :
     {
-        private ["_group", "_who"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _who    = _params param [1, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _who    = _params param [1, objNull, [objNull]];
 
         if (!isNull _who) then
         {
-            [["LocalShowNotification", ["DynamicGroups_PlayerJoinFailed", [], _who]], "BIS_fnc_dynamicGroups", _who] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_PlayerJoinFailed", [], _who]] remoteExec ["BIS_fnc_dynamicGroups", _who];
         };
     };
 
@@ -1176,14 +1112,13 @@ switch (_mode) do
      */
     case "OnGroupLeave" :
     {
-        private ["_group", "_leader", "_who"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _leader = _params param [1, objNull, [objNull]];
-        _who    = _params param [2, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _leader = _params param [1, objNull, [objNull]];
+        private _who    = _params param [2, objNull, [objNull]];
 
         if (!isNull _leader && {!isNull _who} && {_leader != _who}) then
         {
-            [["LocalShowNotification", ["DynamicGroups_PlayerLeft", [name _who], _leader]], "BIS_fnc_dynamicGroups", _leader] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_PlayerLeft", [name _who], _leader]] remoteExec ["BIS_fnc_dynamicGroups", _leader];
         };
     };
 
@@ -1194,10 +1129,9 @@ switch (_mode) do
     {
         CHECK(!hasInterface);
 
-        private ["_group", "_to", "_from"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _to     = _params param [1, objNull, [objNull]];
-        _from   = _params param [2, objNull, [objNull]];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _to     = _params param [1, objNull, [objNull]];
+        private _from   = _params param [2, objNull, [objNull]];
 
         CHECK(player != _to);
 
@@ -1218,14 +1152,13 @@ switch (_mode) do
      */
     case "OnPromotedToLeader" :
     {
-        private ["_group", "_newLeader", "_oldLeader"];
-        _group          = _params param [0, grpNull, [grpNull]];
-        _newLeader      = _params param [1, objNull, [objNull]];
-        _oldLeader      = _params param [2, objNull, [objNull]];
+        private _group          = _params param [0, grpNull, [grpNull]];
+        private _newLeader      = _params param [1, objNull, [objNull]];
+        private _oldLeader      = _params param [2, objNull, [objNull]];
 
         if (!isNull _oldLeader && {!isNull _newLeader} && {_oldLeader != _newLeader}) then
         {
-            [["LocalShowNotification", ["DynamicGroups_PromotedToLeader", [name _oldLeader], _newLeader]], "BIS_fnc_dynamicGroups", _newLeader] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_PromotedToLeader", [name _oldLeader], _newLeader]] remoteExec ["BIS_fnc_dynamicGroups", _newLeader];
         };
 
         // Log
@@ -1240,14 +1173,13 @@ switch (_mode) do
      */
     case "OnGroupDisbanded" :
     {
-        private ["_group", "_who", "_oldLeader"];
-        _group          = _params param [0, grpNull, [grpNull]];
-        _who            = _params param [1, objNull, [objNull]];
-        _oldLeader      = _params param [2, objNull, [objNull]];
+        private _group          = _params param [0, grpNull, [grpNull]];
+        private _who            = _params param [1, objNull, [objNull]];
+        private _oldLeader      = _params param [2, objNull, [objNull]];
 
         if (!isNull _oldLeader && {!isNull _who} && {_oldLeader != _who}) then
         {
-            [["LocalShowNotification", ["DynamicGroups_GroupDisbanded", [name _oldLeader], _who]], "BIS_fnc_dynamicGroups", _who] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_GroupDisbanded", [name _oldLeader], _who]] remoteExec ["BIS_fnc_dynamicGroups", _who];
         };
 
         // Log
@@ -1262,14 +1194,14 @@ switch (_mode) do
      */
     case "OnKicked" :
     {
-        private ["_group", "_who", "_oldLeader"];
-        _group  = _params param [0, grpNull, [grpNull]];
-        _who    = _params param [1, objNull, [objNull]];
-        _leader = _params param [2, objNull, [objNull]];
+        private ["_oldLeader"];
+        private _group  = _params param [0, grpNull, [grpNull]];
+        private _who    = _params param [1, objNull, [objNull]];
+        private _leader = _params param [2, objNull, [objNull]];
 
         if (!isNull _leader && {!isNull _who} && {_who != _leader}) then
         {
-            [["LocalShowNotification", ["DynamicGroups_Kicked", [name _leader], _who]], "BIS_fnc_dynamicGroups", _who] call BIS_fnc_mp;
+            ["LocalShowNotification", ["DynamicGroups_Kicked", [name _leader], _who]] remoteExec ["BIS_fnc_dynamicGroups", _who];
         };
 
         // Log
@@ -1286,14 +1218,12 @@ switch (_mode) do
 
     case "LoadInsignia" :
     {
-        private ["_class"];
-        _class = _params param [0, "", [""]];
+        private _class = _params param [0, "", [""]];
 
-        private ["_cfg", "_displayName", "_texture", "_author"];
-        _cfg            = configFile >> "CfgUnitInsignia" >> _class;
-        _displayName    = getText (_cfg >> "displayName");
-        _texture        = getText (_cfg >> "texture");
-        _author         = getText (_cfg >> "author");
+        private _cfg            = configFile >> "CfgUnitInsignia" >> _class;
+        private _displayName    = getText (_cfg >> "displayName");
+        private _texture        = getText (_cfg >> "texture");
+        private _author         = getText (_cfg >> "author");
 
         [_displayName, _texture, _author];
     };
@@ -1305,48 +1235,40 @@ switch (_mode) do
 
     case "GetInsigniaDisplayName" :
     {
-        private ["_class"];
-        _class = _params param [0, "", [""]];
+        private _class = _params param [0, "", [""]];
 
-        private "_insignia";
-        _insignia = ["LoadInsignia", [_class]] call GROUPS;
+        private _insignia = ["LoadInsignia", [_class]] call GROUPS;
 
         _insignia select 0;
     };
 
     case "GetInsigniaTexture" :
     {
-        private ["_class"];
-        _class = _params param [0, "", [""]];
+        private _class = _params param [0, "", [""]];
 
-        private "_insignia";
-        _insignia = ["LoadInsignia", [_class]] call GROUPS;
+        private _insignia = ["LoadInsignia", [_class]] call GROUPS;
 
         _insignia select 1;
     };
 
     case "GetInsigniaAuthor" :
     {
-        private ["_class"];
-        _class = _params param [0, "", [""]];
+        private _class = _params param [0, "", [""]];
 
-        private "_insignia";
-        _insignia = ["LoadInsignia", [_class]] call GROUPS;
+        private _insignia = ["LoadInsignia", [_class]] call GROUPS;
 
         _insignia select 2;
     };
 
     case "LocalShowNotification" :
     {
-        private ["_class", "_notificationParams", "_target"];
-        _class                  = _params param [0, "", [""]];
-        _notificationParams     = _params param [1, [], [[]]];
-        _target                 = _params param [2, objNull, [objNull]];
+        private _class                  = _params param [0, "", [""]];
+        private _notificationParams     = _params param [1, [], [[]]];
+        private _target                 = _params param [2, objNull, [objNull]];
 
-        private ["_actionKeysNames", "_keyText", "_string"];
-        _actionKeysNames        = actionKeysNamesArray ["TeamSwitch", 1];
-        _keyText                = if (_actionKeysNames isNotEqualTo []) then { _actionKeysNames select 0 } else { "N/A" };
-        _string                 = format ["<t color = '%2'>[%1]</t>", _keyText, (["GUI", "BCG_RGB"] call BIS_fnc_displayColorGet) call BIS_fnc_colorRGBtoHTML];
+        private _actionKeysNames        = actionKeysNamesArray ["TeamSwitch", 1];
+        private _keyText                = if (_actionKeysNames isNotEqualTo []) then { _actionKeysNames select 0 } else { "N/A" };
+        private _string                 = format ["<t color = '%2'>[%1]</t>", _keyText, (["GUI", "BCG_RGB"] call BIS_fnc_displayColorGet) call BIS_fnc_colorRGBtoHTML];
 
         _notificationParams pushBack _string;
 
@@ -1358,10 +1280,9 @@ switch (_mode) do
 
     case "OnPlayerGroupChanged" :
     {
-        private ["_player", "_newGroup", "_oldGroup"];
-        _player     = _params param [0, objNull, [objNull]];
-        _newGroup     = _params param [1, grpNull, [grpNull]];
-        _oldGroup     = _params param [2, grpNull, [grpNull]];
+        private _player     = _params param [0, objNull, [objNull]];
+        private _newGroup     = _params param [1, grpNull, [grpNull]];
+        private _oldGroup     = _params param [2, grpNull, [grpNull]];
 
         if (["IsGroupRegistered", [_newGroup]] call GROUPS) then
         {
@@ -1410,7 +1331,7 @@ switch (_mode) do
         else
         {
             private _squadParams = squadParams leader _group;
-            private _squadPicture = if (count _squadParams > 0) then { ((_squadParams select 0) select 4) } else { "" };
+            private _squadPicture = if (_squadParams isNotEqualTo []) then { ((_squadParams select 0) select 4) } else { "" };
             _squadPicture;
         };
     };

@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -42,8 +42,8 @@
             private _unit = _units deleteAt 0;
             {
                 switch (_mode) do {
-                    case true:  { _unit  enableAI _feature };
-                    case false: { _unit disableAI _feature };
+                    case true:  { _unit  enableAI _x };
+                    case false: { _unit disableAI _x };
                 };
             } forEach _features;
 

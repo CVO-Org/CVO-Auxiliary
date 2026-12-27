@@ -32,9 +32,9 @@ if (hasInterface) then {
         _this spawn
         {
             if (DM_Debug) then {systemChat "antiFlubber - Smoke Round Detected";};
-            _GL = _this;
-            _runTime = time;
-            _landed = false;
+            private _GL = _this;
+            private _runTime = time;
+            private _landed = false;
           
             comment "keep checking the projectile until either 20 seconds have passed since the round was fired or the round has landed.";
             while {((_runTime + 20) > time) && !_landed} do

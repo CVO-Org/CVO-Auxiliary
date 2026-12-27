@@ -26,10 +26,10 @@ private _insignias = "true" configClasses (configFile >> "CfgUnitInsignia");
 
 _list ctrlAddEventHandler ["LBSelChanged",{
     params ["_list","_selIndex"];
-    _insignia = _list lbData _selIndex;
+    private _insignia = _list lbData _selIndex;
 
     if (["PlayerIsLeader",[player]] call BIS_fnc_dynamicGroups) then {
-        _group = group player;
+        private _group = group player;
         _group setVariable [VAR_GROUP_INSIGNIA, _insignia, IS_PUBLIC];
 
         {

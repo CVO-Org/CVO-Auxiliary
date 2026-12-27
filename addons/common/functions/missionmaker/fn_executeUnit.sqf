@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 /*
 * Author: Zorn
 * Function to execute a unit and make it dead and flop over funny with variety.
@@ -42,7 +42,7 @@ _force set [2, _force#2 + 50];
 
 _target addForce [_force, _offset];
 
-_tgtSide = side _target;
+private _tgtSide = side _target;
 
 [ { _this#0 setDamage 1; } , [_target], _delay] call CBA_fnc_waitAndExecute;
 

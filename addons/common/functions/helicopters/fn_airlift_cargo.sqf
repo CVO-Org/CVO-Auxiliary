@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -142,7 +142,6 @@ _heliObj limitSpeed 200;
 private _wpPos1 = _cargoPos getPos [_far,  _direction];
 private _wpPos2 = _cargoPos getPos [_mid,  _direction];
 private _wpPos3 = _cargoPos getPos [_near, _direction];
-private _wpPos4 = + _cargoPos;
 private _wpPos5 = _cargoPos getPos [_far, _direction];
 
 private _wp1 = _heliGRP addWaypoint [_wpPos1, 0];
@@ -171,7 +170,7 @@ _wp5 setWaypointStatements ["true", "vehicle this flyInHeight [75, true]; vehicl
 
 
 
-private _wp6 = _heliGRP addWaypoint [_dropOffPos, 0];
+_heliGRP addWaypoint [_dropOffPos, 0];
 private _wp7 = _heliGRP addWaypoint [_dropOffPos, 0];
 _wp7 waypointAttachVehicle _dropOffPosObj;
 _wp7 setWaypointType "UNHOOK";
