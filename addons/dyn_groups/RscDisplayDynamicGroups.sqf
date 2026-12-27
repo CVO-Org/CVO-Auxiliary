@@ -5,16 +5,14 @@ disableSerialization;
 #include "\cvo\cvo\addons\dyn_groups\DynamicGroupsCommonDefines.inc"
 
 // Script parameters
-private ["_mode", "_params"];
-_mode   = _this param [0, "", [""]];
-_params = _this param [1, [], [[]]];
+private _mode   = _this param [0, "", [""]];
+private _params = _this param [1, [], [[]]];
 
 switch _mode do
 {
     case "onLoad":
     {
-        private ["_display"];
-        _display = _params select 0;
+        private _display = _params select 0;
 
         // Store
         uiNamespace setVariable [VAR_UI_DISPLAY, _display];
@@ -25,35 +23,30 @@ switch _mode do
         uiNamespace setVariable [VAR_SELECTED_GROUPORPLAYER, nil];
 
         // Sections
-        private ["_sectionGroups", "_sectionManage"];
-        _sectionGroups = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONGROUPS;
-        _sectionManage = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONMANAGE;
+        private _sectionGroups = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONGROUPS;
+        private _sectionManage = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONMANAGE;
 
         // List boxes
-        private ["_groupsListbox", "_playersListbox", "_manageListbox"];
-        _groupsListbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
-        _playersListbox    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
-        _manageListbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
+        private _groupsListbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _playersListbox    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
+        private _manageListbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
 
         // Buttons
-        private ["_createLeaveKickButton", "_promoteDisbandButton", "_joinButton", "_kickPlayerButton", "_invitePlayerButton", "_closeInterfaceButton", "_tabGroupsButton", "_tabPlayersButton"];
-        _createLeaveKickButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
-        _promoteDisbandButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
-        _joinButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
-        _kickPlayerButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONKICK;
-        _invitePlayerButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
-        _closeInterfaceButton = _display displayCtrl IDC_DYNAMICGROUPS_CLOSEINTERFACE;
-        _tabGroupsButton = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
-        _tabPlayersButton = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
+        private _createLeaveKickButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
+        private _promoteDisbandButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
+        private _joinButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
+        private _kickPlayerButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONKICK;
+        private _invitePlayerButton = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
+        private _closeInterfaceButton = _display displayCtrl IDC_DYNAMICGROUPS_CLOSEINTERFACE;
+        private _tabGroupsButton = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
+        private _tabPlayersButton = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
 
         // Check boxes
-        private ["_checkboxPrivate"];
-        _checkboxPrivate = _display displayCtrl IDC_DYNAMICGROUPS_CHECKBOXPRIVATE;
+        private _checkboxPrivate = _display displayCtrl IDC_DYNAMICGROUPS_CHECKBOXPRIVATE;
 
         // Misc
-        private ["_iconPicture", "_editGroupName"];
-        _iconPicture = _display displayCtrl IDC_DYNAMICGROUPS_GROUPICON;
-        _editGroupName = _display displayCtrl IDC_DYNAMICGROUPS_EDITGROUPNAME;
+        private _iconPicture = _display displayCtrl IDC_DYNAMICGROUPS_GROUPICON;
+        private _editGroupName = _display displayCtrl IDC_DYNAMICGROUPS_EDITGROUPNAME;
 
         // Add click events to list boxes
         _groupsListbox ctrlAddEventHandler ["TreeSelChanged", { with uiNamespace do { ['OnGroupsTreeSelChanged', _this] call DISPLAY; }; }];
@@ -159,8 +152,7 @@ switch _mode do
 
     case "Update" :
     {
-        private ["_initialUpdate"];
-        _initialUpdate = _params param [0, false, [true]];
+        private _initialUpdate = _params param [0, false, [true]];
 
         // Update groups section
         ["UpdateGroupsSection", [_initialUpdate]] call DISPLAY;
@@ -181,32 +173,25 @@ switch _mode do
         CHECK(isNull _display);
 
         // Controls
-        private
-        [
-            "_sectionManage", "_buttonPromoteDisband", "_buttonInvite", "_buttonCreateLeaveKick", "_editGroupName", "_textNumberOfPlayers",
-            "_listBoxMembers", "_listBoxGroups", "_listBoxPlayers", "_checkboxPrivate", "_sidePicture", "_groupIcon", "_fillPlayerName",
-            "_fillPlayerSide", "_fillPlayerScore"
-        ];
-        _sectionManage         = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONMANAGE;
-        _buttonPromoteDisband    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
-        _buttonInvite         = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
-        _buttonCreateLeaveKick    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
-        _editGroupName         = _display displayCtrl IDC_DYNAMICGROUPS_EDITGROUPNAME;
-        _textNumberOfPlayers     = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERCOUNT;
-        _listBoxMembers        = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
-        _listBoxGroups         = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
-        _listBoxPlayers        = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
-        _checkboxPrivate     = _display displayCtrl IDC_DYNAMICGROUPS_CHECKBOXPRIVATE;
-        _sidePicture         = _display displayCtrl IDC_DYNAMICGROUPS_PICTURESIDE;
-        _groupIcon        = _display displayCtrl IDC_DYNAMICGROUPS_GROUPICON;
-        _fillPlayerName        = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERNAMEFILL;
-        _fillPlayerSide        = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERSIDEFILL;
-        _fillPlayerScore    = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERSCOREFILL;
+        private _sectionManage         = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONMANAGE;
+        private _buttonPromoteDisband    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
+        private _buttonInvite         = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
+        private _buttonCreateLeaveKick    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
+        private _editGroupName         = _display displayCtrl IDC_DYNAMICGROUPS_EDITGROUPNAME;
+        private _textNumberOfPlayers     = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERCOUNT;
+        private _listBoxMembers        = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
+        private _listBoxGroups         = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _listBoxPlayers        = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
+        private _checkboxPrivate     = _display displayCtrl IDC_DYNAMICGROUPS_CHECKBOXPRIVATE;
+        private _sidePicture         = _display displayCtrl IDC_DYNAMICGROUPS_PICTURESIDE;
+        private _groupIcon        = _display displayCtrl IDC_DYNAMICGROUPS_GROUPICON;
+        private _fillPlayerName        = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERNAMEFILL;
+        private _fillPlayerSide        = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERSIDEFILL;
+        private _fillPlayerScore    = _display displayCtrl IDC_DYNAMICGROUPS_TEXTPLAYERSCOREFILL;
 
-        private ["_playerGroup", "_playerIsLeader", "_playerGroupRegistered"];
-        _playerGroup         = group player;
-        _playerIsLeader        = player == leader _playerGroup;
-        _playerGroupRegistered    = ["IsGroupRegistered", [_playerGroup]] call GROUPS;
+        private _playerGroup         = group player;
+        private _playerIsLeader        = player == leader _playerGroup;
+        private _playerGroupRegistered    = ["IsGroupRegistered", [_playerGroup]] call GROUPS;
 
         if (!_playerGroupRegistered) then
         {
@@ -243,13 +228,13 @@ switch _mode do
         }
         else
         {
-            private ["_groupName", "_groupPicture", "_groupInstance", "_groupLeader", "_groupPlayers", "_groupSide", "_groupIsPrivate"];
-            _groupName     = groupId _playerGroup;
-            _groupPicture     = _playerGroup getVariable [VAR_GROUP_INSIGNIA, ""];
-            _groupIsPrivate = _playerGroup getVariable [VAR_GROUP_PRIVATE, false];
-            _groupLeader     = leader _playerGroup;
-            _groupPlayers     = units _playerGroup;
-            _groupSide     = side _playerGroup;
+            private ["_groupInstance"];
+            private _groupName     = groupId _playerGroup;
+            private _groupPicture     = _playerGroup getVariable [VAR_GROUP_INSIGNIA, ""];
+            private _groupIsPrivate = _playerGroup getVariable [VAR_GROUP_PRIVATE, false];
+            private _groupLeader     = leader _playerGroup;
+            private _groupPlayers     = units _playerGroup;
+            private _groupSide     = side _playerGroup;
 
             _sectionManage ctrlShow true;
             _sectionManage ctrlSetFade 0;
@@ -260,9 +245,8 @@ switch _mode do
             uiNamespace setVariable [VAR_OLD_MEMBERS, _groupPlayers];
             uiNamespace setVariable [VAR_OLD_GROUP, _playerGroup];
 
-            private ["_selectedMemberIndex", "_selectedMemberUid"];
-            _selectedMemberIndex     = lnbCurSelRow _listBoxMembers;
-            _selectedMemberUid    = "";
+            private _selectedMemberIndex     = lnbCurSelRow _listBoxMembers;
+            private _selectedMemberUid    = "";
 
             if (!isNull _listBoxMembers && !isNil { _selectedMemberIndex } && { _selectedMemberIndex != -1 }) then
             {
@@ -298,9 +282,8 @@ switch _mode do
             _textNumberOfPlayers ctrlSetText str (count _groupPlayers);
 
             // Set the side color
-            private ["_sideColor", "_sideColorString"];
-            _sideColor = [_groupSide] call BIS_fnc_sideColor;
-            _sideColorString = switch (_groupSide) do
+            private _sideColor = [_groupSide] call BIS_fnc_sideColor;
+            private _sideColorString = switch (_groupSide) do
             {
                 case west :         { format["#(argb,8,8,3)color(%1,%2,%3,0.6)", _sideColor select 0, _sideColor select 1, _sideColor select 2] };
                 case east :         { format["#(argb,8,8,3)color(%1,%2,%3,0.6)", _sideColor select 0, _sideColor select 1, _sideColor select 2] };
@@ -322,17 +305,14 @@ switch _mode do
 
     case "UpdateGroupsSection" :
     {
-        private ["_initialUpdate"];
-        _initialUpdate = _params param [0, false, [true]];
+        private _initialUpdate = _params param [0, false, [true]];
 
-        private "_display";
-        _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
         CHECK(isNull _display);
 
-        private ["_sectionGroups", "_buttonJoin", "_playersListbox"];
-        _sectionGroups     = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONGROUPS;
-        _buttonJoin     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
-        _playersListbox    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
+        private _sectionGroups     = _display displayCtrl IDC_DYNAMICGROUPS_SECTIONGROUPS;
+        private _buttonJoin     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
+        private _playersListbox    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
 
         // Show groups section
         _sectionGroups ctrlShow true;
@@ -342,12 +322,10 @@ switch _mode do
         // Disable the join button since groups section was just updated
         _buttonJoin ctrlEnable false;
 
-        private "_friendlyGroups";
-        _friendlyGroups = ["GetAllGroupsOfSide", [side group player]] call GROUPS;
+        private _friendlyGroups = ["GetAllGroupsOfSide", [side group player]] call GROUPS;
 
         // Go through all players of same side and those which are not in the list are added to an "Unsorted Players" list
-        private "_unsortedPlayers";
-        _unsortedPlayers = [];
+        private _unsortedPlayers = [];
 
         {
             if (isPlayer _x && {side group _x == side group player} && {!(["IsGroupRegistered", [group _x]] call GROUPS)}) then
@@ -356,8 +334,7 @@ switch _mode do
             };
         } forEach playableUnits + switchableUnits + allDeadMen;
 
-        private "_sidePlayers";
-        _sidePlayers = [];
+        private _sidePlayers = [];
 
         {
             if (isPlayer _x && {side group _x == side group player}) then
@@ -390,21 +367,17 @@ switch _mode do
 
     case "FillGroupsListbox" :
     {
-        private ["_groupsList", "_unsortedPlayers"];
-        _groupsList         = _params param [0, [], [[]]];
-        _unsortedPlayers    = _params param [1, [], [[]]];
+        private _groupsList         = _params param [0, [], [[]]];
+        private _unsortedPlayers    = _params param [1, [], [[]]];
 
         // The selected index, this is used to know if we should manually select a list element in case it was selected before this update
-        private ["_selectedIndex", "_totalIndex"];
-        _selectedIndex     = [-1, -1];
-        _totalIndex    = -1;
+        private _selectedIndex     = [-1, -1];
+        private _totalIndex    = -1;
 
-        private "_display";
-        _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
         CHECK(isNull _display);
 
-        private "_listbox";
-        _listbox = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _listbox = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
         CHECK(isNull _listbox);
 
         // Clear the tree
@@ -412,22 +385,20 @@ switch _mode do
 
         // Add them to the list box
         {
-            private "_index";
-            _index = _forEachIndex;
+            private _index = _forEachIndex;
             _totalIndex = _totalIndex + 1;
 
-            private ["_groupName", "_groupPicture", "_groupIsPrivate", "_groupLeader", "_groupPlayers", "_wasKickedFrom", "_locked", "_maxUnitCount", "_isFull", "_autoName"];
-            _groupName     = groupId _x;
-            _groupPicture     = _x getVariable [VAR_GROUP_INSIGNIA, ["LoadRandomInsignia"] call GROUPS];
-            _groupIsPrivate = _x getVariable [VAR_GROUP_PRIVATE, false];
-            _groupLeader     = leader _x;
-            _groupPlayers     = units _x;
-            _wasKickedFrom    = ["WasPlayerKickedFrom", [_x, player]] call GROUPS;
-            _hasInvite    = ["HasInvite", [_x, player]] call GROUPS;
-            _locked        = (_groupIsPrivate || {_wasKickedFrom}) && {!(player in _groupPlayers)} && {!_hasInvite};
-            _maxUnitCount    = missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
-            _isFull        = count units _x >= _maxUnitCount;
-            _autoName    = if (_maxUnitCount < 99) then { format ["%1  (%2/%3)", _groupName, count units _x, missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99]] } else { _groupName };
+            private _groupName     = groupId _x;
+            private _groupPicture     = _x getVariable [VAR_GROUP_INSIGNIA, ["LoadRandomInsignia"] call GROUPS];
+            private _groupIsPrivate = _x getVariable [VAR_GROUP_PRIVATE, false];
+            private _groupLeader     = leader _x;
+            private _groupPlayers     = units _x;
+            private _wasKickedFrom    = ["WasPlayerKickedFrom", [_x, player]] call GROUPS;
+            private _hasInvite    = ["HasInvite", [_x, player]] call GROUPS;
+            private _locked        = (_groupIsPrivate || {_wasKickedFrom}) && {!(player in _groupPlayers)} && {!_hasInvite};
+            private _maxUnitCount    = missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
+            private _isFull        = count units _x >= _maxUnitCount;
+            private _autoName    = if (_maxUnitCount < 99) then { format ["%1  (%2/%3)", _groupName, count units _x, missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99]] } else { _groupName };
 
             // Selected group?
             if ((uiNamespace getVariable [VAR_SELECTED_GROUPORPLAYER, [grpNull, objNull]]) select 0 == _x) then
@@ -454,15 +425,14 @@ switch _mode do
             if (_x in (uiNamespace getVariable [VAR_COLLAPSED_GROUPS, []])) then { _listbox tvCollapse [_parent]; } else { _listbox tvExpand [_parent]; };
 
             {
-                private ["_groupPlayerName", "_isLeader", "_sameGroup", "_groupPlayerIcon", "_isDead", "_isIncapacitated"];
-                _groupPlayerName     = [_x] call BIS_fnc_getName;
-                _isLeader        = _x == _groupLeader;
-                _sameGroup        = group player == group _x;
-                _groupPlayerIcon    = if (!_isLeader) then { ["GetPlayerIcon", [_x]] call DISPLAY; } else { ICON_GENERAL; };
+                private _groupPlayerName     = [_x] call BIS_fnc_getName;
+                private _isLeader        = _x == _groupLeader;
+                private _sameGroup        = group player == group _x;
+                private _groupPlayerIcon    = if (!_isLeader) then { ["GetPlayerIcon", [_x]] call DISPLAY; } else { ICON_GENERAL; };
                 /*_isDead            = !alive _x;
                 _isIncapacitated    = alive _x && _x getVariable ["BIS_revive_incapacitated", false];*/
-                _isDead             = false;
-                _isIncapacitated    = false;
+                private _isDead             = false;
+                private _isIncapacitated    = false;
 
                 private _color = switch (true) do
                 {
@@ -516,13 +486,12 @@ switch _mode do
             };
 
             {
-                private ["_unsortedPlayerName", "_unsortedPlayerIcon"];
-                _unsortedPlayerName     = [_x] call BIS_fnc_getName;
-                _unsortedPlayerIcon    = ["GetPlayerIcon", [_x]] call DISPLAY;
+                private _unsortedPlayerName     = [_x] call BIS_fnc_getName;
+                private _unsortedPlayerIcon    = ["GetPlayerIcon", [_x]] call DISPLAY;
                 /*_isDead            = !alive _x;
                 _isIncapacitated    = alive _x && {_x getVariable ["BIS_revive_incapacitated", false]};*/
-                _isDead             = false;
-                _isIncapacitated    = false;
+                private _isDead             = false;
+                private _isIncapacitated    = false;
 
                 private _color = switch (true) do
                 {
@@ -582,14 +551,12 @@ switch _mode do
 
     case "FillPlayersListbox" :
     {
-        private ["_listbox", "_playerList", "_isManageSection"];
-        _listbox        = _params param [0, controlNull, [controlNull]];
-        _playerList         = _params param [1, [], [[]]];
-        _isManageSection    = _params param [2, false, [true]];
+        private _listbox        = _params param [0, controlNull, [controlNull]];
+        private _playerList         = _params param [1, [], [[]]];
+        private _isManageSection    = _params param [2, false, [true]];
 
-        private ["_targetVar", "_targetList"];
-        _targetVar    = [VAR_SELECTED_PLAYER, VAR_SELECTED_MEMBER] select _isManageSection;
-        _targetList    = [VAR_OLD_PLAYERS_LIST, VAR_OLD_MEMBERS_LIST] select _isManageSection;
+        private _targetVar    = [VAR_SELECTED_PLAYER, VAR_SELECTED_MEMBER] select _isManageSection;
+        private _targetList    = [VAR_OLD_PLAYERS_LIST, VAR_OLD_MEMBERS_LIST] select _isManageSection;
 
         // All elements currently in list
         private _unitElements = [];
@@ -617,17 +584,16 @@ switch _mode do
             {
                 _unitElements = _unitElements - [getPlayerUID _x];
 
-                private ["_name", "_textureIcon", "_textureRank", "_isGroupLeader", "_texture", "_sameGroup", "_isDead", "_isIncapacitated"];
-                _name                 = [_x] call BIS_fnc_getName;
-                _textureIcon        = ["GetPlayerIcon", [_x]] call DISPLAY;
-                _textureRank        = "a3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa";
-                _isGroupLeader        = _x == leader group _x;
-                _texture             = [_textureIcon, _textureRank] select (_isGroupLeader && ["IsGroupRegistered", [group _x]] call GROUPS);
-                _sameGroup            = group player == group _x;
+                private _name                 = [_x] call BIS_fnc_getName;
+                private _textureIcon        = ["GetPlayerIcon", [_x]] call DISPLAY;
+                private _textureRank        = "a3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa";
+                private _isGroupLeader        = _x == leader group _x;
+                private _texture             = [_textureIcon, _textureRank] select (_isGroupLeader && ["IsGroupRegistered", [group _x]] call GROUPS);
+                private _sameGroup            = group player == group _x;
                 /*_isDead                = !alive _x;
                 _isIncapacitated    = alive _x && _x getVariable ["BIS_revive_incapacitated", false];*/
-                _isDead             = false;
-                _isIncapacitated    = false;
+                private _isDead             = false;
+                private _isIncapacitated    = false;
 
 
                 private _color = switch (true) do
@@ -831,23 +797,20 @@ switch _mode do
 
     case "OnGroupsTreeSelChanged" :
     {
-        private ["_listbox", "_index"];
-        _listbox     = _params select 0;
-        _index         = tvCurSel _listbox;
+        private _listbox     = _params select 0;
+        private _index         = tvCurSel _listbox;
 
         // Exit if index is invalid
         if (count _index < 1 || { _index select 0 < 0 }) exitWith {};
 
-        private ["_display", "_inviteButton", "_joinButton"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _inviteButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
-        _joinButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _inviteButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
+        private _joinButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
 
         _joinButton ctrlEnable false;
         _inviteButton ctrlEnable false;
 
-        private "_data";
-        _data = _listbox tvData _index;
+        private _data = _listbox tvData _index;
 
         // If we are dealing with the unsorted group we exit
         if (_data == UNSORTED_GROUP_ID) exitWith
@@ -856,9 +819,8 @@ switch _mode do
         };
 
         // The group
-        private ["_group", "_player"];
-        _group  = ["GetGroupByName", [_data, side group player]] call GROUPS;
-        _player = [_data] call BIS_fnc_getUnitByUid;
+        private _group  = ["GetGroupByName", [_data, side group player]] call GROUPS;
+        private _player = [_data] call BIS_fnc_getUnitByUid;
 
         // Validate group or player
         if (isNull _group && {isNull _player}) exitWith
@@ -870,12 +832,11 @@ switch _mode do
         if (!isNull _group) then
         {
             // A group was selected
-            private ["_groupIsPrivate", "_wasKickedFrom", "_isInGroup", "_hasInvite", "_isFull"];
-            _groupIsPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
-            _wasKickedFrom        = ["WasPlayerKickedFrom", [_group, player]] call GROUPS;
-            _isInGroup        = _group == group player;
-            _hasInvite         = ["HasInvite", [_group, player]] call GROUPS;
-            _isFull            = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
+            private _groupIsPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
+            private _wasKickedFrom        = ["WasPlayerKickedFrom", [_group, player]] call GROUPS;
+            private _isInGroup        = _group == group player;
+            private _hasInvite         = ["HasInvite", [_group, player]] call GROUPS;
+            private _isFull            = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
 
             // Store the newly selected group
             uiNamespace setVariable [VAR_SELECTED_GROUPORPLAYER, [_group, objNull]];
@@ -892,12 +853,11 @@ switch _mode do
         else
         {
             // A player was selected
-            private ["_playerName", "_weAreLeader", "_hasInvite", "_sameGroup", "_noGroup"];
-            _playerName     = [_player] call BIS_fnc_getName;
-            _weAreLeader     = player == leader group player;
-            _hasInvite     = ["HasInvite", [group player, _player]] call GROUPS;
-            _sameGroup    = group player == group _player;
-            _noGroup    = !(["PlayerHasGroup", [player]] call GROUPS);
+            private _playerName     = [_player] call BIS_fnc_getName;
+            private _weAreLeader     = player == leader group player;
+            private _hasInvite     = ["HasInvite", [group player, _player]] call GROUPS;
+            private _sameGroup    = group player == group _player;
+            private _noGroup    = !(["PlayerHasGroup", [player]] call GROUPS);
 
             // Store the newly selected player
             uiNamespace setVariable [VAR_SELECTED_GROUPORPLAYER, [group _player, _player]];
@@ -935,14 +895,12 @@ switch _mode do
 
     case "OnPlayersLbSelChanged" :
     {
-        private ["_listbox", "_index"];
-        _listbox = _params select 0;
-        _index = _params select 1;
+        private _listbox = _params select 0;
+        private _index = _params select 1;
 
-        private ["_display", "_inviteButton", "_joinButton"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _inviteButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
-        _joinButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _inviteButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONINVITE;
+        private _joinButton     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONJOIN;
 
         _joinButton ctrlEnable false;
         _inviteButton ctrlEnable false;
@@ -954,11 +912,10 @@ switch _mode do
         private _clickedUid = _listbox lnbData [_index, 0];
 
         // The player to which the uid belongs to
-        private ["_clickedPlayer", "_hasInvite", "_inSameGroup", "_weAreLeader"];
-        _clickedPlayer     = [_clickedUid] call BIS_fnc_getUnitByUid;
-        _hasInvite     = ["HasInvite", [group player, _clickedPlayer]] call GROUPS;
-        _inSameGroup     = group player == group _clickedPlayer;
-        _weAreLeader     = player == leader group player;
+        private _clickedPlayer     = [_clickedUid] call BIS_fnc_getUnitByUid;
+        private _hasInvite     = ["HasInvite", [group player, _clickedPlayer]] call GROUPS;
+        private _inSameGroup     = group player == group _clickedPlayer;
+        private _weAreLeader     = player == leader group player;
 
         // Store the newly selected player
         uiNamespace setVariable [VAR_SELECTED_PLAYER, _clickedPlayer];
@@ -971,26 +928,22 @@ switch _mode do
 
     case "OnManageLbSelChanged" :
     {
-        private ["_listbox", "_index"];
-        _listbox     = _params select 0;
-        _index         = _params select 1;
+        private _listbox     = _params select 0;
+        private _index         = _params select 1;
 
         // The clicked player uid
-        private "_clickedUid";
-        _clickedUid = _listbox lnbData [_index, 0];
+        private _clickedUid = _listbox lnbData [_index, 0];
 
         // The player to which the uid belongs to
-        private ["_clickedPlayer", "_currentPlayerIsLeader"];
-        _clickedPlayer             = [_clickedUid] call BIS_fnc_getUnitByUid;
-        _currentPlayerIsLeader     = player == leader group player;
+        private _clickedPlayer             = [_clickedUid] call BIS_fnc_getUnitByUid;
+        private _currentPlayerIsLeader     = player == leader group player;
 
         // Store the newly selected member
         uiNamespace setVariable [VAR_SELECTED_MEMBER, _clickedPlayer];
 
-        private ["_display", "_buttonCreateLeaveKick", "_buttonPromoteDisband"];
-        _display                 = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _buttonCreateLeaveKick     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
-        _buttonPromoteDisband    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
+        private _display                 = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _buttonCreateLeaveKick     = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONCREATELEAVEKICK;
+        private _buttonPromoteDisband    = _display displayCtrl IDC_DYNAMICGROUPS_BUTTONPROMOTEDISBAND;
 
         _buttonCreateLeaveKick ctrlEnable false;
         _buttonPromoteDisband ctrlEnable false;
@@ -1045,22 +998,19 @@ switch _mode do
 
     case "OnCreateLeaveKickButtonClick" :
     {
-        private ["_button"];
-        _button = _params select 0;
+        private _button = _params select 0;
 
         _button ctrlEnable false;
         ["SetDefaultFocus"] call DISPLAY;
 
-        private ["_display", "_listbox", "_listBoxIndex", "_selectedUid"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _listbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
-        _listBoxIndex    = lnbCurSelRow _listbox;
-        _selectedUid    = _listbox lnbData [_listBoxIndex, 0];
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _listbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
+        private _listBoxIndex    = lnbCurSelRow _listbox;
+        private _selectedUid    = _listbox lnbData [_listBoxIndex, 0];
 
-        private ["_hasGroup", "_isLeader", "_isSelfSelected"];
-        _hasGroup     = ["PlayerHasGroup", [player]] call GROUPS;
-        _isLeader     = _hasGroup && {player == leader group player};
-        _isSelfSelected    = _selectedUid == getPlayerUID player;
+        private _hasGroup     = ["PlayerHasGroup", [player]] call GROUPS;
+        private _isLeader     = _hasGroup && {player == leader group player};
+        private _isSelfSelected    = _selectedUid == getPlayerUID player;
 
         switch (true) do
         {
@@ -1107,13 +1057,11 @@ switch _mode do
 
     case "OnKickPlayerButtonClick" :
     {
-        private ["_uid"];
-        _uid = _params param [0, "", [""]];
+        private _uid = _params param [0, "", [""]];
 
-        private ["_group", "_groupLeader", "_kickedPlayer"];
-        _group         = group player;
-        _groupLeader    = leader _group;
-        _kickedPlayer    = [_uid] call BIS_fnc_getUnitByUid;
+        private _group         = group player;
+        private _groupLeader    = leader _group;
+        private _kickedPlayer    = [_uid] call BIS_fnc_getUnitByUid;
 
         if (!isNull _group && {!isNull _groupLeader} && {!isNull _kickedPlayer} && {_groupLeader == player}) then
         {
@@ -1138,18 +1086,16 @@ switch _mode do
         _button ctrlEnable false;
         ["SetDefaultFocus"] call DISPLAY;
 
-        private ["_hasGroup", "_hasEnoughPlayers"];
-        _hasGroup         = ["PlayerHasGroup", [player]] call GROUPS;
-        _hasEnoughPlayers    = count units group player > 1;
+        private _hasGroup         = ["PlayerHasGroup", [player]] call GROUPS;
+        private _hasEnoughPlayers    = count units group player > 1;
 
         // Make sure player has a group, group has at least another player and that player is actually leader
         if (!_hasGroup && {!_hasEnoughPlayers} && {player == leader group player}) exitWith {};
 
-        private ["_display", "_listbox", "_listBoxIndex", "_selectedUid"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _listbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
-        _listBoxIndex    = lnbCurSelRow _listbox;
-        _selectedUid    = _listbox lnbData [_listBoxIndex, 0];
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _listbox     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXMANAGE;
+        private _listBoxIndex    = lnbCurSelRow _listbox;
+        private _selectedUid    = _listbox lnbData [_listBoxIndex, 0];
 
         private _isSelfSelected    = _selectedUid == getPlayerUID player;
 
@@ -1172,10 +1118,9 @@ switch _mode do
 
     case "OnDisbandGroupButtonClick" :
     {
-        private ["_group", "_group", "_groupPlayers", "_groupLeader"];
-        _group         = group player;
-        _groupPlayers    = units _group;
-        _groupLeader    = leader _group;
+        private _group         = group player;
+        private _groupPlayers    = units _group;
+        private _groupLeader    = leader _group;
 
         {
             ["OnGroupDisbanded", [_group, _x, _groupLeader]] call GROUPS;
@@ -1197,13 +1142,11 @@ switch _mode do
 
     case "OnPromotePlayerButtonClick" :
     {
-        private ["_uid"];
-        _uid = _params param [0, "", [""]];
+        private _uid = _params param [0, "", [""]];
 
-        private ["_group", "_groupLeader", "_newLeader"];
-        _group             = group player;
-        _groupLeader        = leader _group;
-        _newLeader        = [_uid] call BIS_fnc_getUnitByUid;
+        private _group             = group player;
+        private _groupLeader        = leader _group;
+        private _newLeader        = [_uid] call BIS_fnc_getUnitByUid;
 
         // Request server to switch leader
         ["SendClientMessage", ["SwitchLeader", [_group, _newLeader]]] call GROUPS;
@@ -1220,28 +1163,24 @@ switch _mode do
 
     case "OnJoinButtonClick" :
     {
-        private ["_button"];
-        _button = _params select 0;
+        private _button = _params select 0;
 
         _button ctrlEnable false;
         ["SetDefaultFocus"] call DISPLAY;
 
-        private ["_display", "_listboxGroups", "_index", "_groupUniqueId"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _listboxGroups     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
-        _index         = tvCurSel _listboxGroups;
-        _groupUniqueId     = _listboxGroups tvData _index;
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _listboxGroups     = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _index         = tvCurSel _listboxGroups;
+        private _groupUniqueId     = _listboxGroups tvData _index;
 
-        private "_group";
-        _group = ["GetGroupByName", [_groupUniqueId, side group player]] call GROUPS;
+        private _group = ["GetGroupByName", [_groupUniqueId, side group player]] call GROUPS;
 
         if (!isNull _group) then
         {
-            private ["_groupLeader", "_groupIsPrivate", "_hasInvite", "_isFull"];
-            _groupLeader        = leader _group;
-            _groupIsPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
-            _hasInvite        = ["HasInvite", [_group, player]] call GROUPS;
-            _isFull            = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
+            private _groupLeader        = leader _group;
+            private _groupIsPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
+            private _hasInvite        = ["HasInvite", [_group, player]] call GROUPS;
+            private _isFull            = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
 
             if ((!_groupIsPrivate || {_hasInvite}) && {!_isFull}) then
             {
@@ -1273,17 +1212,15 @@ switch _mode do
 
     case "OnInvitePlayerButtonClick" :
     {
-        private ["_button"];
-        _button = _params select 0;
+        private _button = _params select 0;
 
         _button ctrlEnable false;
         ["SetDefaultFocus"] call DISPLAY;
 
-        private ["_display", "_isTree", "_listbox", "_listboxIndex"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _isTree        = uiNamespace getVariable [VAR_SHOW_GROUPS, true];
-        _listbox     = if (_isTree) then { _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS; } else { _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS; };
-        _listboxIndex    = if (_isTree) then { tvCurSel _listbox; } else { lnbCurSelRow _listbox; };
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _isTree        = uiNamespace getVariable [VAR_SHOW_GROUPS, true];
+        private _listbox     = if (_isTree) then { _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS; } else { _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS; };
+        private _listboxIndex    = if (_isTree) then { tvCurSel _listbox; } else { lnbCurSelRow _listbox; };
 
         // Validate selected player in list box
         if (_listboxIndex isEqualTo []) exitWith
@@ -1292,13 +1229,11 @@ switch _mode do
         };
 
         // The local player group
-        private "_group";
-        _group = group player;
+        private _group = group player;
 
         // The clicked player uid
-        private ["_clickedUid", "_clickedPlayer"];
-        _clickedUid = if (_isTree) then { _listbox tvData _listboxIndex; } else { _listbox lnbData [_listboxIndex, 0]; };
-        _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
+        private _clickedUid = if (_isTree) then { _listbox tvData _listboxIndex; } else { _listbox lnbData [_listboxIndex, 0]; };
+        private _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
 
         // Validate player object
         if (isNull _clickedPlayer) exitWith
@@ -1321,12 +1256,11 @@ switch _mode do
 
     case "OnTabGroupsButtonClick" :
     {
-        private ["_display", "_listGroups", "_listPlayers", "_buttonGroups", "_buttonPlayers"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _listGroups    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
-        _listPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
-        _buttonGroups    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
-        _buttonPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _listGroups    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _listPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
+        private _buttonGroups    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
+        private _buttonPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
 
         _listGroups ctrlShow true;
         _buttonGroups ctrlSetTextColor [1,1,1,1];
@@ -1343,12 +1277,11 @@ switch _mode do
 
     case "OnTabPlayersButtonClick" :
     {
-        private ["_display", "_listGroups", "_listPlayers"];
-        _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _listGroups    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
-        _listPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
-        _buttonGroups    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
-        _buttonPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
+        private _display     = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _listGroups    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXGROUPS;
+        private _listPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_LISTBOXPLAYERS;
+        private _buttonGroups    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONGROUPS;
+        private _buttonPlayers    = _display displayCtrl IDC_DYNAMICGROUPS_TABBUTTONPLAYERS;
 
         _listPlayers ctrlShow true;
         _buttonPlayers ctrlSetTextColor [1,1,1,1];
@@ -1375,9 +1308,8 @@ switch _mode do
 
     case "OnPrivateStateChanged" :
     {
-        private ["_checkboxPrivate", "_isChecked"];
-        _checkboxPrivate = _params select 0;
-        _isChecked = (_params select 1) == 1;
+        private _checkboxPrivate = _params select 0;
+        private _isChecked = (_params select 1) == 1;
 
         ["SendClientMessage", ["SetPrivateState", [group player, _isChecked]]] call GROUPS;
 
@@ -1390,20 +1322,16 @@ switch _mode do
 
     case "OnTreeDoubleClick" :
     {
-        private "_tree";
-        _tree = _params select 0;
+        private _tree = _params select 0;
 
-        private "_index";
-        _index = tvCurSel _tree;
+        private _index = tvCurSel _tree;
 
         if (count _index > 1) then
         {
-            private "_clickedUid";
-            _clickedUid = _tree tvData _index;
+            private _clickedUid = _tree tvData _index;
 
             // The player to which the uid belongs to
-            private "_clickedPlayer";
-            _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
+            private _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
 
             // Player was clicked
             if (player != _clickedPlayer) then
@@ -1413,9 +1341,9 @@ switch _mode do
         }
         else
         {
-            private ["_clickedName", "_clickedId"];
-            _clickedId     = _tree tvData _index;
-            _clickedGroup    = ["GetGroupByName", [_clickedId, side group player]] call GROUPS;
+            private ["_clickedName"];
+            private _clickedId     = _tree tvData _index;
+            private _clickedGroup    = ["GetGroupByName", [_clickedId, side group player]] call GROUPS;
 
             // Group was clicked
             if (!isNull _clickedGroup) then
@@ -1427,17 +1355,14 @@ switch _mode do
 
     case "OnListDoubleClick" :
     {
-        private ["_listbox", "_index"];
-        _listbox     = _params select 0;
-        _index         = _params select 1;
+        private _listbox     = _params select 0;
+        private _index         = _params select 1;
 
         // The clicked player uid
-        private "_clickedUid";
-        _clickedUid = _listbox lnbData [_index, 0];
+        private _clickedUid = _listbox lnbData [_index, 0];
 
         // The player to which the uid belongs to
-        private "_clickedPlayer";
-        _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
+        private _clickedPlayer = [_clickedUid] call BIS_fnc_getUnitByUid;
 
         // Player was clicked
         if (player != _clickedPlayer) then
@@ -1448,14 +1373,12 @@ switch _mode do
 
     case "OnGroupDoubleClick" :
     {
-        private ["_group"];
-        _group = _params select 0;
+        private _group = _params select 0;
 
-        private ["_groupPrivate", "_wasKickedFrom", "_hasInvite", "_isFull"];
-        _groupPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
-        _wasKickedFrom    = ["WasPlayerKickedFrom", [_group, player]] call GROUPS;
-        _hasInvite    = ["HasInvite", [_group, player]] call GROUPS;
-        _isFull        = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
+        private _groupPrivate     = _group getVariable [VAR_GROUP_PRIVATE, false];
+        private _wasKickedFrom    = ["WasPlayerKickedFrom", [_group, player]] call GROUPS;
+        private _hasInvite    = ["HasInvite", [_group, player]] call GROUPS;
+        private _isFull        = count units _group >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
 
         // Make sure that group is not private and player is not kicked from it, or player as invite
         if (!_isFull && {_hasInvite || {!_groupPrivate && {!_wasKickedFrom}}}) then
@@ -1483,13 +1406,12 @@ switch _mode do
         // Did we clicked ourselves
         if (_clickedPlayer != player) then
         {
-            private ["_selfInGroup", "_otherInGroup", "_hasInvite", "_wasKicked", "_groupIsLocked", "_isFull"];
-            _selfInGroup     = ["PlayerHasGroup", [player]] call GROUPS;
-            _otherInGroup    = ["PlayerHasGroup", [_clickedPlayer]] call GROUPS;
-            _hasInvite    = ["HasInvite", [group player, _clickedPlayer]] call GROUPS;
-            _wasKicked    = ["WasPlayerKickedFrom", [group _clickedPlayer, player]] call GROUPS;
-            _groupIsLocked    = (group _clickedPlayer) getVariable [VAR_GROUP_PRIVATE, false];
-            _isFull        = count units (group _clickedPlayer) >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
+            private _selfInGroup     = ["PlayerHasGroup", [player]] call GROUPS;
+            private _otherInGroup    = ["PlayerHasGroup", [_clickedPlayer]] call GROUPS;
+            private _hasInvite    = ["HasInvite", [group player, _clickedPlayer]] call GROUPS;
+            private _wasKicked    = ["WasPlayerKickedFrom", [group _clickedPlayer, player]] call GROUPS;
+            private _groupIsLocked    = (group _clickedPlayer) getVariable [VAR_GROUP_PRIVATE, false];
+            private _isFull        = count units (group _clickedPlayer) >= missionNamespace getVariable [VAR_MAX_UNITS_PER_GROUP, 99];
 
             switch (true) do
             {
@@ -1542,17 +1464,14 @@ switch _mode do
         // Make sure names are different
         if (_oldGroupName == _groupName) exitWith {};
 
-        private ["_wasUpdated", "_groupNameSize"];
-        _wasUpdated     = false;
-        _groupNameSize    = count (toArray _groupName);
+        private _wasUpdated     = false;
+        private _groupNameSize    = count (toArray _groupName);
 
-        private ["_clampedGroupName", "_groupNameWasClamped"];
-        _clampedGroupName     = ["ClampString", [_groupName]] call DISPLAY;
-        _groupNameWasClamped    = _groupNameSize > count (toArray _clampedGroupName);
+        private _clampedGroupName     = ["ClampString", [_groupName]] call DISPLAY;
+        private _groupNameWasClamped    = _groupNameSize > count (toArray _clampedGroupName);
 
-        private ["_groupsOfSide", "_nameTaken"];
-        _groupsOfSide     = ["GetAllGroupsOfSide", [side group player]] call GROUPS;
-        _nameTaken     = false;
+        private _groupsOfSide     = ["GetAllGroupsOfSide", [side group player]] call GROUPS;
+        private _nameTaken     = false;
 
         {
             if (groupId _x isEqualTo _clampedGroupName) then
@@ -1571,9 +1490,8 @@ switch _mode do
         };
 
         // Animate
-        private ["_backgroundGroupName", "_color"];
-        _backgroundGroupName = (uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull]) displayCtrl IDC_DYNAMICGROUPS_BACKGROUNDGROUPNAME;
-        _color = switch (true) do
+        private _backgroundGroupName = (uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull]) displayCtrl IDC_DYNAMICGROUPS_BACKGROUNDGROUPNAME;
+        private _color = switch (true) do
         {
             case (_wasUpdated && {!_groupNameWasClamped}) :     { [resistance] call BIS_fnc_sideColor };
             case (_wasUpdated && {_groupNameWasClamped}) :      { [civilian] call BIS_fnc_sideColor };
@@ -1604,14 +1522,12 @@ switch _mode do
 
     case "OnGroupExpanded" :
     {
-        private ["_tree", "_index"];
-        _tree = _params select 0;
-        _index = _params select 1;
+        private _tree = _params select 0;
+        private _index = _params select 1;
 
-        private ["_data", "_collapsedGroups"];
-        _data             = _tree tvData _index;
-        _collapsedGroups     = uiNamespace getVariable [VAR_COLLAPSED_GROUPS, []];
-        _group            = ["GetGroupByName", [_data, side group player]] call GROUPS;
+        private _data             = _tree tvData _index;
+        private _collapsedGroups     = uiNamespace getVariable [VAR_COLLAPSED_GROUPS, []];
+        private _group            = ["GetGroupByName", [_data, side group player]] call GROUPS;
 
         if (!isNull _group && {_group in _collapsedGroups}) then
         {
@@ -1622,14 +1538,12 @@ switch _mode do
 
     case "OnGroupCollapsed" :
     {
-        private ["_tree", "_index"];
-        _tree     = _params select 0;
-        _index     = _params select 1;
+        private _tree     = _params select 0;
+        private _index     = _params select 1;
 
-        private ["_data", "_collapsedGroups", "_group"];
-        _data             = _tree tvData _index;
-        _collapsedGroups     = uiNamespace getVariable [VAR_COLLAPSED_GROUPS, []];
-        _group            = ["GetGroupByName", [_data, side group player]] call GROUPS;
+        private _data             = _tree tvData _index;
+        private _collapsedGroups     = uiNamespace getVariable [VAR_COLLAPSED_GROUPS, []];
+        private _group            = ["GetGroupByName", [_data, side group player]] call GROUPS;
 
         if (!isNull _group && {!(_group in _collapsedGroups)}) then
         {
@@ -1640,17 +1554,15 @@ switch _mode do
 
     case "SetDefaultFocus" :
     {
-        private ["_display", "_control"];
-        _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
-        _control = _display displayCtrl IDC_CANCEL;
+        private _display = uiNamespace getVariable ["BIS_dynamicGroups_display", displayNull];
+        private _control = _display displayCtrl IDC_CANCEL;
 
         ctrlSetFocus _control;
     };
 
     case "OnGroupNameSetFocus" :
     {
-        private ["_editGroupName"];
-        _editGroupName = _params select 0;
+        private _editGroupName = _params select 0;
 
         // Flag
         uiNamespace setVariable [VAR_HAS_FOCUS, true];
@@ -1664,8 +1576,7 @@ switch _mode do
 
     case "OnGroupNameKillFocus" :
     {
-        private ["_editGroupName"];
-        _editGroupName = _params select 0;
+        private _editGroupName = _params select 0;
 
         // Flag
         uiNamespace setVariable [VAR_HAS_FOCUS, nil];
@@ -1682,11 +1593,9 @@ switch _mode do
 
     case "GetFactionPicture" :
     {
-        private ["_leader"];
-        _leader = _params param [0, objNull, [objNull]];
+        private _leader = _params param [0, objNull, [objNull]];
 
-        private "_picture";
-        _picture = getText (configFile >> "CfgFactionClasses" >> faction _leader >> "flag");
+        private _picture = getText (configFile >> "CfgFactionClasses" >> faction _leader >> "flag");
 
         if (_picture != "") then
         {
@@ -1700,11 +1609,9 @@ switch _mode do
 
     case "GetSideColor" :
     {
-        private ["_side"];
-        _side = _params param [0, sideUnkown, [sideUnkown]];
+        private _side = _params param [0, sideUnkown, [sideUnkown]];
 
-        private "_color";
-        _color = switch (_side) do
+        private _color = switch (_side) do
         {
             case west :         { "#(argb,8,8,3)color(0,0,1,0.6)" };
             case east :         { "#(argb,8,8,3)color(1,0,0,0.6)" };
@@ -1718,8 +1625,7 @@ switch _mode do
 
     case "GetPlayerIcon" :
     {
-        private "_player";
-        _player = _params param [0, objNull, [objNull, ""]];
+        private _player = _params param [0, objNull, [objNull, ""]];
 
         if (typeName _player == "STRING") then
         {
@@ -1728,20 +1634,17 @@ switch _mode do
 
         if (isNull _player) exitWith { ""; };
 
-        private ["_icon", "_texture"];
-        _icon         = getText (configOf _player >> "icon");
-        _texture    = if (_icon != "") then {getText (configFile >> "CfgVehicleIcons" >> _icon)} else {""};
+        private _icon         = getText (configOf _player >> "icon");
+        private _texture    = if (_icon != "") then {getText (configFile >> "CfgVehicleIcons" >> _icon)} else {""};
 
         _texture;
     };
 
     case "GetSideFormattedString" :
     {
-        private ["_side"];
-        _side = _params param [0, sideUnknown, [sideUnknown]];
+        private _side = _params param [0, sideUnknown, [sideUnknown]];
 
-        private "_string";
-        _string = switch (_side) do
+        private _string = switch (_side) do
         {
             case west :         { localize "STR_A3_texturesources_blu0" };
             case east :         { localize "STR_A3_truck_02_transport_base_f_texturesources_opfor0" };
@@ -1754,13 +1657,11 @@ switch _mode do
 
     case "ClampString" :
     {
-        private ["_inString", "_maxSize"];
-        _inString     = _params param [0, "", [""]];
-        _maxSize     = _params param [1, MAX_GROUP_NAME_SIZE, [0]];
+        private _inString     = _params param [0, "", [""]];
+        private _maxSize     = _params param [1, MAX_GROUP_NAME_SIZE, [0]];
 
-        private ["_outString", "_groupNameArray"];
-        _outString = "";
-        _groupNameArray = toArray _inString;
+        private _outString = "";
+        private _groupNameArray = toArray _inString;
 
         if (count _groupNameArray > _maxSize) then
         {
