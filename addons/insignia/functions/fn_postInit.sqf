@@ -14,7 +14,8 @@ private _code = {
 
 };
 
-if (missionNamespace getVariable ["cba_settings_ready",false]) then _code else { ["CBA_settingsInitialized",_code,[]] call CBA_fnc_addEventHandler; };
+// Unscheduled: ACE's isMedic and isEngineer log a script error in ace_common_fnc_cachedCall when called from scheduled code
+if (missionNamespace getVariable ["cba_settings_ready",false]) then { [_code, []] call CBA_fnc_directCall; } else { ["CBA_settingsInitialized",_code,[]] call CBA_fnc_addEventHandler; };
 
 
 
